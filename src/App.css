@@ -1,0 +1,298 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  transition: background 0.3s, color 0.3s;
+}
+
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+
+.header {
+  background: #6366f1;
+  padding: 14px 20px;
+  color: #fff;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 20px;
+}
+
+
+.sidebar {
+  width: 260px;
+  background: #eef2ff;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid #c7d2fe;
+}
+
+.new-chat-btn {
+  padding: 10px;
+  border: none;
+  background: #6366f1;
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.new-chat-btn:hover {
+  background: #4f46e5;
+}
+
+.search-input {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #c7d2fe;
+  outline: none;
+}
+
+.theme-toggle {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #c7d2fe;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+
+.chat-history {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #e0e7ff;
+}
+
+.chat-item.active {
+  background: #c7d2fe;
+  font-weight: 600;
+}
+
+.chat-item span {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #ef4444;
+}
+
+.delete-btn:hover {
+  transform: scale(1.1);
+}
+
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+}
+
+.chat-box {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.empty-chat {
+  text-align: center;
+  color: #64748b;
+  margin-top: 50px;
+}
+
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: #6366f1;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.message.ai {
+  align-self: flex-start;
+  background: #e5e7eb;
+  color: #0f172a;
+  border-bottom-left-radius: 4px;
+}
+
+.message.error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+
+.loader {
+  display: flex;
+  gap: 4px;
+}
+
+.loader span {
+  width: 6px;
+  height: 6px;
+  background: #6366f1;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite both;
+}
+
+.loader span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loader span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+
+.chat-form {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid #c7d2fe;
+  outline: none;
+}
+
+.send-btn {
+  padding: 10px 18px;
+  border-radius: 20px;
+  border: none;
+  background: #6366f1;
+  color: #fff;
+  cursor: pointer;
+}
+
+.send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+.footer {
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  background: #eef2ff;
+  color: #475569;
+}
+
+
+body.dark {
+  background: #020617;
+  color: #e5e7eb;
+}
+
+body.dark .header {
+  background: #081348a9;
+}
+
+body.dark .sidebar {
+  background: #021572a9;
+  border-color: #1e293b;
+}
+
+body.dark .chat-item {
+  background: #020617;
+}
+
+body.dark .chat-item.active {
+  background: #1e293b;
+}
+
+body.dark .main {
+  background: #020617;
+}
+
+body.dark .message.ai {
+  background: #020617;
+  color: #e5e7eb;
+}
+
+body.dark .chat-input {
+  background: #020617;
+  color: #e5e7eb;
+  border-color: #334155;
+}
+
+body.dark .footer {
+  background: #081348a9;
+  color: #94a3b8;
+}
+body.dark .theme-toggle {
+  border-color: #334155;
+  color: #e5e7eb;
+}
